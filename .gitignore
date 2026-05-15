@@ -1,0 +1,11 @@
+data/ 
+datasets/ 
+*.pth 
+*.h5 
+*.hdf5 
+__pycache__/ 
+*.pyc 
+venv/ 
+env/ 
+.DS_Store 
+Thumbs.db 
