@@ -1,30 +1,24 @@
 import matplotlib.pyplot as plt
-import matplotlib.pyplot as plt
 import matplotlib
 
-# 设置中文字体
-matplotlib.rcParams['font.sans-serif'] = ['FangSong']
-matplotlib.rcParams['axes.unicode_minus'] = False  # 防止负号显示问题
+matplotlib.rcParams['font.sans-serif'] = ['SimHei']
+matplotlib.rcParams['axes.unicode_minus'] = False
 
-models = ['LeNet-5\n(无增强)', 'LeNet-5\n(增强)', 'SimpleMLP\n(无增强)', 'SimpleMLP\n(增强)']
-mnist_acc = [98.74, 98.17, 98.05, 97.61]
-usps_acc = [73.34, 74.84, 44.15, 65.17]
-
-x = range(len(models))
-width = 0.35
+models = ['SimpleMLP', 'LeNet-5', 'DeeperCNN', 'MobileNetV3']
+accuracies = [97.65, 98.80, 99.10, 97.64]
+colors = ['#FFA726', '#4CAF50', '#1976D2', '#AB47BC']
 
 plt.figure(figsize=(10, 6))
-plt.bar([i - width/2 for i in x], mnist_acc, width, label='MNIST (源域)', color='#4CAF50')
-plt.bar([i + width/2 for i in x], usps_acc, width, label='USPS (目标域)', color='#FF5722')
+bars = plt.bar(models, accuracies, color=colors, width=0.6)
 
-for i, (m, u) in enumerate(zip(mnist_acc, usps_acc)):
-    plt.text(i - width/2, m + 0.5, f'{m}%', ha='center', fontsize=9)
-    plt.text(i + width/2, u + 0.5, f'{u}%', ha='center', fontsize=9)
+for bar, acc in zip(bars, accuracies):
+    plt.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 0.05,
+             f'{acc}%', ha='center', va='bottom', fontsize=12, fontweight='bold')
 
-plt.xticks(x, models)
 plt.ylabel('准确率 (%)')
-plt.title('不同模型在 MNIST 与 USPS 上的准确率对比')
-plt.legend()
+plt.title('四种模型在 MNIST 测试集上的准确率对比')
+plt.ylim(96.5, 99.8)
+plt.grid(axis='y', alpha=0.3)
 plt.tight_layout()
-plt.savefig('final_comparison.png', dpi=150)
+plt.savefig('model_comparison.png', dpi=150)
 plt.show()

@@ -1,4 +1,4 @@
-"""训练 SimpleMLP（无数据增强）"""
+"""训练 SimpleMLP 并在 MNIST 测试集上评估"""
 import torch
 import torch.nn as nn
 import torch.optim as optim
@@ -6,7 +6,7 @@ from torch.utils.data import DataLoader
 from torchvision import datasets, transforms
 
 BATCH_SIZE = 64
-EPOCHS = 10
+EPOCHS = 5
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 transform = transforms.Compose([
@@ -42,7 +42,7 @@ model = SimpleMLP().to(DEVICE)
 criterion = nn.CrossEntropyLoss()
 optimizer = optim.Adam(model.parameters(), lr=0.001)
 
-print("===== 训练 SimpleMLP (无增强) =====")
+print("===== 训练 SimpleMLP =====")
 for epoch in range(EPOCHS):
     model.train()
     for images, labels in train_loader:
@@ -64,7 +64,7 @@ for epoch in range(EPOCHS):
             total += labels.size(0)
             correct += (predicted == labels).sum().item()
     acc = 100 * correct / total
-    print(f"Epoch {epoch+1}, SimpleMLP (无增强) 在 MNIST 上的准确率: {acc:.2f}%")
+    print(f"Epoch {epoch+1}, SimpleMLP 在 MNIST 上的准确率: {acc:.2f}%")
 
 torch.save(model.state_dict(), "mlp.pth")
 print("模型已保存为 mlp.pth\n")

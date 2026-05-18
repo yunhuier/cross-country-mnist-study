@@ -1,4 +1,4 @@
-"""训练原始 LeNet-5（无数据增强）"""
+"""训练 LeNet-5 并在 MNIST 测试集上评估"""
 import torch
 import torch.nn as nn
 import torch.optim as optim
@@ -43,7 +43,7 @@ model = LeNet5().to(DEVICE)
 criterion = nn.CrossEntropyLoss()
 optimizer = optim.Adam(model.parameters(), lr=0.001)
 
-print("===== 训练 LeNet-5 (无增强) =====")
+print("===== 训练 LeNet-5 =====")
 for epoch in range(EPOCHS):
     model.train()
     for images, labels in train_loader:
@@ -65,7 +65,7 @@ for epoch in range(EPOCHS):
             total += labels.size(0)
             correct += (predicted == labels).sum().item()
     acc = 100 * correct / total
-    print(f"Epoch {epoch+1}, LeNet-5 (无增强) 在 MNIST 上的准确率: {acc:.2f}%")
+    print(f"Epoch {epoch+1}, LeNet-5 在 MNIST 上的准确率: {acc:.2f}%")
 
 torch.save(model.state_dict(), "lenet.pth")
 print("模型已保存为 lenet.pth\n")
